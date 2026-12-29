@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discord volume controls | AudioDeck</title>
+<meta name="theme-color" content="#f5f4fc">
+<meta name="description" content="How AudioDeck works, what it can access and how to get help.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="Discord volume controls | AudioDeck"><meta property="og:type" content="website">
+<meta property="og:description" content="How AudioDeck works, what it can access and how to get help.">
+<meta property="og:image" content="https://k1mo-rubik.github.io/audiodeck-site/assets/share.png">
+<link rel="canonical" href="https://k1mo-rubik.github.io/audiodeck-site/discord.html">
+<link rel="alternate" hreflang="en" href="https://k1mo-rubik.github.io/audiodeck-site/discord.html"><link rel="alternate" hreflang="ru" href="https://k1mo-rubik.github.io/audiodeck-site/ru/discord.html">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/console.js" defer></script></head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap top">
+<a class="brand" href="index.html" aria-label="AudioDeck"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><g transform="translate(5 0) skewX(-11)" stroke="currentColor" stroke-width="5.6" stroke-linecap="round"><path d="M5 22v8M14.5 13v23M24 6v36M33.5 13v22M43 19v8"/></g><path stroke="currentColor" d="M11 28H34" stroke-width="4.3" stroke-linecap="round"/></svg>
+<b>AudioDeck</b></a>
+<nav id="menu" aria-label="Main"><a href="index.html#showcase">Features</a><a href="discord.html">Discord</a><a href="support.html">Help</a></nav>
+<div class="tools"><a class="lang" href="ru/discord.html" lang="ru" hreflang="ru" aria-label="Русский"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-earth" aria-hidden="true"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"></path><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"></path><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"></path><circle cx="12" cy="12" r="10"></circle></svg>RU</a>
+<a class="get" href="index.html#access">Get AudioDeck<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a>
+<button id="menu-trigger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div>
+</div></header>
+<main id="content"><article class="prose"><h1>Discord voice controls</h1>
+<p>The Windows mixer can adjust the whole Discord app without a Discord sign-in. Separate controls for each person use local Discord RPC. During this test, only accounts with approved access can connect. AudioDeck is an independent project.</p>
+<figure><video aria-label="Demo with simulated names and levels" controls muted playsinline preload="none" width="1280" height="720" poster="assets/discord-poster.webp" src="assets/discord-demo.mp4"><track kind="captions" label="English" srclang="en" src="assets/discord-demo.en.vtt"><track kind="captions" label="Русский" srclang="ru" src="assets/discord-demo.ru.vtt"></video><figcaption>The demo shows a test voice channel in AudioDeck. A slider adjusts how loud one participant sounds to the listener. Mute silences only that participant. Their original level is restored.</figcaption></figure>
+<h2>Connect your own account</h2>
+<p>Run Discord Desktop for Windows, sign in and open Voice chat → Discord in AudioDeck Live. Choose Sign in with Discord, read the permission request in the client and confirm only if you agree. Join a voice channel with another person yourself. If access is denied, check that the current account has accepted the test invitation. Do not send us your login details.</p>
+<h2>What changes</h2>
+<p>The volume slider and mute button change how you hear one person. They do not change that person's microphone or the server's settings. Volume ranges from 0 to 200%. Reset sets it to 100%. Settings can remain in Discord after disconnection.</p>
+<h2>Permission and data</h2>
+<p>The requested rpc permission allows broad control of your local Discord client, including changing channels. AudioDeck uses GET_SELECTED_VOICE_CHANNEL to display your current channel and SET_USER_VOICE_SETTINGS to change local volume and mute. AudioDeck does not join channels, send messages or record calls through RPC.</p>
+<p>AudioDeck reads the active channel, participant IDs, names, levels and mute status into memory. While connected, it can refresh this information in the background. You can separately permit your paired personal phone to see channel and participant names and adjust local levels. Only enable this if you are comfortable showing these details on that phone. Discord tokens, participant IDs and audio are not sent to your phone. The developer does not receive your roster.</p>
+<h2>Disconnect or report a problem</h2>
+<p>Select Disconnect in AudioDeck. If you saved your sign-in, choose Forget access. Revoke the grant in Discord → User Settings → Authorized Apps. Find <a href="privacy.html">data and deletion details</a>, <a href="support.html">support</a> and the <a href="https://docs.discord.com/developers/topics/rpc">Discord RPC documentation</a>.</p></article></main>
+<footer><div class="wrap ending"><div><a class="brand" href="index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><g transform="translate(5 0) skewX(-11)" stroke="currentColor" stroke-width="5.6" stroke-linecap="round"><path d="M5 22v8M14.5 13v23M24 6v36M33.5 13v22M43 19v8"/></g><path stroke="currentColor" d="M11 28H34" stroke-width="4.3" stroke-linecap="round"/></svg>
+<b>AudioDeck</b></a>
+<p>An independent Windows app.</p></div>
+<div class="endlinks"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="support.html">Help & reporting</a><a href="discord.html">Discord volume controls</a></div>
+</div><div class="wrap fine">© 2026 AudioDeck<span><a href="assets/Onest.txt">Onest</a> &nbsp; / &nbsp; <a href="assets/Lucide.txt">Lucide</a></span></div></footer>
+</body></html>
